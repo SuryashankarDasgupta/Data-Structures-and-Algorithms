@@ -265,7 +265,10 @@ Evidence (YouTube Data API, 25 Nov 2026):
 
 ## 9v. Reach plan (owner decision 1 Dec 2026: "Apply 1, 2, 3, and 4")
 Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR (Theranos 7.9%, Tesla 6.9%, Intuit 6.6%, Rolex 4.9%), but YouTube shows them very little (52–356 impressions in 1–2 weeks; Intuit 699 is the top). 29 of the last week's 51 views came from YouTube search, and home/suggested feeds send almost nothing. The cause is reach, not clicks: no early proof that viewers stay (evergreen AVD 19–26%, 1 subscriber, almost no likes or comments).
-1. **More breaking/trending videos.** The radar runs every 30 minutes again (:02 hourly plus the :32 twin, both on). Uncapped per 0f.
+1. **More breaking/trending videos, at a usage cost the weekly limit can carry** (owner, 1 Dec 2026: "optimise it"):
+   - **Schedule:** the radar runs every 30 minutes during US news hours (12:00–01:59 UTC, :02 and :32) and every 3 hours overnight (04:02, 07:02, 10:02 UTC). That's about 31 runs a day instead of 48.
+   - **Quiet runs are capped at 3 tool calls** (one news/outage search, at most one page fetch, at most one confirming search). No Gmail, Drive, Trends or Reddit checks unless a candidate looks like it qualifies.
+   - Uncapped per 0f.
 2. **Judge the new format on Walmart (1 Dec) and Jeff Bezos (3 Dec).** These are the first videos made fully under 9t + 9u. After 7 days (8 and 10 Dec), the weekly report gives for each: impressions, CTR, AVD % and 0:30 retention (`tt_youtube.py analytics` + `tt_reach.py pull`). If both are still under ~200 impressions or under 40% AVD, propose to the owner (never apply alone): shorter videos (9–10 min) and a "What Really Happened to <Brand>?" title test.
 3. **A real first push, by the owner only.** Every "Scheduled" email (regular and breaking) ends with a **SHARE KIT**:
    - (a) a 1–2 line post with the link for X, Facebook or WhatsApp;
