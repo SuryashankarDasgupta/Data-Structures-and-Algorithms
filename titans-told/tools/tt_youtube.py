@@ -4,6 +4,7 @@ Never prints secrets. Never uses BMP's YT_* variables.
 
   tt_youtube.py check                         -> which env vars exist + channel the token belongs to
   tt_youtube.py device-start                  -> starts OAuth device flow, prints user code + URL, saves device state
+  tt_youtube.py captions <video id> captions.srt  -> upload/replace the English caption track (rule 9w.3)
   tt_youtube.py scopes                        -> which scopes each token has + the comment token's channel (no secrets)
   tt_youtube.py device-poll                   -> polls; on success writes refresh token to ./tt_refresh_token.txt (chmod 600)
                                                  (owner then stores it as TT_YT_REFRESH_TOKEN; file is deleted after)
@@ -201,16 +202,7 @@ def upload(meta_path):
         c, d, _ = api("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", tok, raw=open(tp, "rb").read(), ctype=ct)
         print("thumbnail:", c)
     if m.get("captions"):
-        meta = json.dumps({"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}}).encode()
-        bnd = "ttbnd"
-        payload = (f"--{bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n").encode() + meta + \
-                  (f"\r\n--{bnd}\r\nContent-Type: application/octet-stream\r\n\r\n").encode() + open(P(m["captions"]), "rb").read() + f"\r\n--{bnd}--".encode()
-        c, d, _ = api("POST", "https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet", ssl_token(), raw=payload,
-                      ctype=f"multipart/related; boundary={bnd}")
-        if c in (200, 201):
-            print("captions: uploaded")
-        else:
-            print(f"captions: skipped ({c}); no token with youtube.force-ssl yet (see `tt_youtube.py scopes`). YouTube automatic captions are used; captions.srt stays in Drive.")
+        put_captions(vid, P(m["captions"]))
     if m.get("playlist"):
         c, d, _ = api("GET", "https://youtube.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50", tok)
         pl = next((i["id"] for i in d.get("items", []) if i["snippet"]["title"].lower() == m["playlist"].lower()), None)
@@ -309,6 +301,27 @@ def comment(vid, text):
     if c != 200:
         print("comment failed:", c, str(r)[:300]); sys.exit(4)
     print("commented:", r["id"], f"https://www.youtube.com/watch?v={vid}&lc={r['snippet']['topLevelComment']['id']} (pin it in Studio)")
+
+
+def put_captions(vid, srt_path):
+    """Upload an SRT as the English caption track (owner decision 1 Dec 2026, rule 9w.3: real captions on every video).
+    Needs youtube.force-ssl (ssl_token). Replaces an existing track of ours with the same name instead of adding a duplicate."""
+    tok = ssl_token()
+    c, d, _ = api("GET", f"https://youtube.googleapis.com/youtube/v3/captions?part=snippet&videoId={vid}", tok)
+    if c == 403:
+        print(f"captions: skipped ({c}); no token with youtube.force-ssl (see `tt_youtube.py scopes`)"); return False
+    for it in (d.get("items", []) if isinstance(d, dict) else []):
+        sn = it["snippet"]
+        if sn.get("trackKind") == "standard" and sn.get("language", "").startswith("en") and sn.get("name") == "English":
+            api("DELETE", f"https://youtube.googleapis.com/youtube/v3/captions?id={it['id']}", tok)
+    meta = json.dumps({"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}}).encode()
+    bnd = "ttbnd"
+    payload = (f"--{bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n").encode() + meta + \
+              (f"\r\n--{bnd}\r\nContent-Type: application/octet-stream\r\n\r\n").encode() + open(srt_path, "rb").read() + f"\r\n--{bnd}--".encode()
+    c, d, _ = api("POST", "https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet", tok, raw=payload,
+                  ctype=f"multipart/related; boundary={bnd}")
+    print("captions: uploaded" if c in (200, 201) else f"captions: FAILED {c} {str(d)[:200]}")
+    return c in (200, 201)
 
 
 def settings_all():
@@ -424,3 +437,4 @@ if __name__ == "__main__":
     if cmd == "analytics": analytics(sys.argv[2])
     if cmd == "scopes": scopes()
     if cmd == "settings-all": settings_all()
+    if cmd == "captions": put_captions(sys.argv[2], sys.argv[3])

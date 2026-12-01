@@ -234,6 +234,9 @@ Evidence (25 Nov 2026): Intuit (breaking, 12:11) holds 55% viewed: 76% still wat
 6. **Production checks the script before voicing.** Check 2–4 against script.md. If the hook answers its own mystery, the question reveals the twist, or Act 1 opens with more than 50 words of backstory, rewrite only those lines (same verified facts) and log "9t fix: <what>" in the Video record. Then voice. A fix never adds unverified facts.
 7. **Feedback loop (weekly):** `tt_youtube.py analytics <id>` now prints "AVD target ≥ 55% MET/BELOW" and the three biggest drop points. For every video with 50+ views that's BELOW, the weekly report gives each drop time, the script line spoken there and the fix, and the week's ≤ 3 changes target the most common cause.
 
+8. **Short ending (owner decision 1 Dec 2026, "do as per your recommendation"):** the outro ends within ~15 s of the line that answers the opening question: the answer, ONE takeaway line, then "The next story is linked below." No comments ask, recap or long sign-off after the answer (the comments question goes in the first comment, 9s). Production's pre-voice check (9t.6) trims any longer outro.
+9. **Every re-hook changes picture and question together (owner decision 1 Dec 2026):** every 60–90 s the script has a re-hook (a new open question or turn), and that exact line is marked `[[rehook]]`. Production puts a visual change on every `[[rehook]]`: a Veo clip, a 9r source shot, or a counter/kinetic number, with an SFX hit. Never a plain still continuing from the previous shot. If a script has no `[[rehook]]` markers, production finds the re-hook lines itself (questions, "but", "here's the twist") and applies the same.
+
 ## 9u. US icons, real-logo thumbnails, bracket titles, Education/en-US (owner decision 25 Nov 2026: "Apply all four, use logos like FounderRoots. Also compare with CEOZoned on what's really working. keep those topic popular to USA as main audience is USA")
 Evidence (YouTube Data API, 25 Nov 2026):
 - CEOzoned (created 30 Sep, US, 35.6K subs) uses the same thumbnail layout on every video. Its views split by topic: American icons win (Coca-Cola 1.59M, NVIDIA 1.43M, Warren Buffett 453K, ChatGPT 373K, Elon Musk 287K, SpaceX 265K, Facebook 177K, Apple 49K, KFC 53K), while non-US or niche topics stall (Ferrari 14K, Nokia 12K, Adidas 9K, TSMC 30K, UFC 15K, Tesla Roadster 11K, "The Crash of NVIDIA" 8K).
@@ -281,3 +284,13 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
    - Every long video is added to its playlist ("Company Histories" for evergreen, "How Tech Really Works" for breaking).
    - The YouTube API can't create end screens. Until the owner's Studio end screens are set (the local-session task), the outro says "the next story is linked in the description and the pinned comment", never "on screen".
    - Production back-fills the watch-next line and playlist for existing public long videos, up to 5 per run, through `tt_youtube.py update`, keeping titles and tags.
+
+## 9w. First frame = thumbnail, real captions (owner decision 1 Dec 2026: "do as per your recommendation- 1, 3, 6 and 8"; items 6 and 8 are 9t.8 and 9t.9)
+1. **The first second matches the thumbnail:**
+   - The video opens on the thumbnail's own base scene: the same founder, pose and landscape, using the clean base image without the text.
+   - It holds 0.6–0.8 s, then moves straight into the hook (a push-in, or the hook's Veo clip starting from that frame).
+   - Breaking videos open on their Style T base scene the same way.
+   - Viewers who clicked see the thumbnail's promise kept in the very first frame.
+2. **Real captions on every long video.** `tt_youtube.py upload` uploads captions.srt (meta "captions") with the youtube.force-ssl token, and the run log must show "captions: uploaded". If it fails, retry with `tt_youtube.py captions <id> captions.srt` and record the reason.
+   - **Backfill:** up to 5 public long videos per run, using each video's captions.srt from its Drive folder (`tt_youtube.py captions <id> <file>`), newest first, logged in the Video record.
+   - Done so far: Jensen Huang reinstated (OMxpHGxli9E), 1 Dec 2026.
