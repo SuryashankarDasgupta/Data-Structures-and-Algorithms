@@ -294,3 +294,31 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
 2. **Real captions on every long video.** `tt_youtube.py upload` uploads captions.srt (meta "captions") with the youtube.force-ssl token, and the run log must show "captions: uploaded". If it fails, retry with `tt_youtube.py captions <id> captions.srt` and record the reason.
    - **Backfill:** up to 5 public long videos per run, using each video's captions.srt from its Drive folder (`tt_youtube.py captions <id> <file>`), newest first, logged in the Video record.
    - Done so far: Jensen Huang reinstated (OMxpHGxli9E), 1 Dec 2026.
+
+## 9x. Thumbnail A/B/C test, themed playlists, upload-time test (owner decision 1 Dec 2026: "do 2, 4 and 5 as well")
+1. **YouTube "Test & Compare" on every long video.**
+   - Production makes three 9u.3 thumbnails, each changing ONE element (A = founder/default, B = a second person or a different founder pose, C = a different object row or scene emphasis).
+   - It uploads A as the live thumbnail and saves A, B and C to the video's Drive folder as `thumb_A.jpg`, `thumb_B.jpg`, `thumb_C.jpg` (1280×720, under 2 MB).
+   - The Scheduled email gets a "THUMBNAIL TEST" block with the three Drive links and the line "Set Test & Compare in Studio (A/B/C)".
+   - The API can't start a Test & Compare, so the owner's local session does it in Studio (weekly local task).
+   - The weekly report lists each finished test's winner and the element that won, and the content routine prefers winning elements in later thumbnail plans.
+2. **Themed playlists (binge path).** Created 1 Dec 2026:
+
+   | Playlist | ID |
+   |---|---|
+   | American Food & Drink Giants | PLavkk4IDQee8 |
+   | Tech Titans | PLeyq-9jSX5zw |
+   | Gaming Empires | PLGdLJc8Gg6tE |
+   | Retail & Luxury Empires | PLBPAp-RFROfM |
+   | Rise and Fall (existing) | PLLa30WheZcYw |
+   | Company Histories (all evergreen) | PLCLN7rlxkI-I |
+   | How Tech Really Works (breaking) | PLHs5B3cBKQwo |
+
+   - Every new evergreen video goes into Company Histories AND its themed playlist; production picks the closest theme, or creates a new themed playlist once there are 2+ videos for a new theme.
+   - Its "▶ Watch next" line (9v.4) points to the best-viewed sibling in the same themed playlist. The previous best sibling's line is updated to point to the new video for its first 7 days, then back to the best performer.
+   - Breaking videos point to the best breaking video.
+3. **Upload-time test, Mon 7 – Sun 20 Dec 2026.**
+   - Regular videos on Mon, Wed and Fri go out at 13:00 UTC (8 AM ET, 6:30 PM IST). Tue and Thu go out at 19:00 UTC (2 PM ET, 12:30 AM IST next day).
+   - Rule 0f moves use the same slot time for the target day. Breaking videos are not part of the test.
+   - The weekly reports of 14 and 21 Dec compare the two groups: impressions and views in the first 48 h (`tt_reach.py pull`, `tt_youtube.py analytics`), with the topic noted.
+   - The 21 Dec report recommends one time for the owner to choose. Never switch permanently without the owner's reply.
