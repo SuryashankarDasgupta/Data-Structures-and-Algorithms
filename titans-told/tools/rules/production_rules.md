@@ -262,3 +262,19 @@ Evidence (YouTube Data API, 25 Nov 2026):
    4. Move only that one video; later videos keep their slots. Never move a public video.
    5. Note "moved from <old> to <new> because of the breaking video <title>" in its record and in the breaking video's Scheduled email.
 3. If two breaking videos go out back to back, each one pushes the then-next regular video. The content routine treats the moved slot as filled and drafts for the remaining free days.
+
+## 9v. Reach plan (owner decision 1 Dec 2026: "Apply 1, 2, 3, and 4")
+Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR (Theranos 7.9%, Tesla 6.9%, Intuit 6.6%, Rolex 4.9%), but YouTube shows them very little (52–356 impressions in 1–2 weeks; Intuit 699 is the top). 29 of the last week's 51 views came from YouTube search, and home/suggested feeds send almost nothing. The cause is reach, not clicks: no early proof that viewers stay (evergreen AVD 19–26%, 1 subscriber, almost no likes or comments).
+1. **More breaking/trending videos.** The radar runs every 30 minutes again (:02 hourly plus the :32 twin, both on). Uncapped per 0f.
+2. **Judge the new format on Walmart (1 Dec) and Jeff Bezos (3 Dec).** These are the first videos made fully under 9t + 9u. After 7 days (8 and 10 Dec), the weekly report gives for each: impressions, CTR, AVD % and 0:30 retention (`tt_youtube.py analytics` + `tt_reach.py pull`). If both are still under ~200 impressions or under 40% AVD, propose to the owner (never apply alone): shorter videos (9–10 min) and a "What Really Happened to <Brand>?" title test.
+3. **A real first push, by the owner only.** Every "Scheduled" email (regular and breaking) ends with a **SHARE KIT**:
+   - (a) a 1–2 line post with the link for X, Facebook or WhatsApp;
+   - (b) a value-first Reddit-style post (3–4 surprising verified facts from the video, the link at the end, a question to start discussion);
+   - (c) 3–5 relevant communities with each one's self-promotion rule (e.g. some subreddits allow it only on set days or under a flair; check the community's rules page). Never suggest a community whose rules ban self-promotion.
+   - The routines never post on Reddit, X or any social account themselves, and never buy, swap or seed views, likes, subscribers or comments.
+4. **Chain every view to a second video:**
+   - Every description ends with "▶ Watch next: <title> https://youtu.be/<id>", pointing to the channel's best performer by views in the same lane (breaking → Intuit V_EPzI9HupM until something beats it; evergreen → the best evergreen).
+   - The first comment (9s) ends with the same "Watch next" link.
+   - Every long video is added to its playlist ("Company Histories" for evergreen, "How Tech Really Works" for breaking).
+   - The YouTube API can't create end screens. Until the owner's Studio end screens are set (the local-session task), the outro says "the next story is linked in the description and the pinned comment", never "on screen".
+   - Production back-fills the watch-next line and playlist for existing public long videos, up to 5 per run, through `tt_youtube.py update`, keeping titles and tags.
