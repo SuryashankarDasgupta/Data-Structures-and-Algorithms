@@ -322,3 +322,15 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
    - Rule 0f moves use the same slot time for the target day. Breaking videos are not part of the test.
    - The weekly reports of 14 and 21 Dec compare the two groups: impressions and views in the first 48 h (`tt_reach.py pull`, `tt_youtube.py analytics`), with the topic noted.
    - The 21 Dec report recommends one time for the owner to choose. Never switch permanently without the owner's reply.
+
+## 0g. Trending = the US tech pulse, not only outages and stock moves (owner decision 3 Dec 2026: "it's not only about outage or a stock market going up or going down. It can be any high trending news across a tech, especially targeting to the USA audience... Find the pulse, and if you think that is a trending and it can go up, get a video on that.")
+1. **Qualifying stories:** any tech story trending with US audiences and still rising. This includes product launches and flops, AI model releases and controversies, big-tech lawsuits, bans and regulation, viral app or gadget stories, leaks, breaches, CEO drama, and gaming or platform news, besides outages and stock moves.
+2. **Signals (the radar needs 2+):**
+   - a rising US Google Trends tech term;
+   - a top Reddit tech post with thousands of upvotes in 24 h;
+   - led by 3+ major US outlets in 12 h;
+   - reported trending on X;
+   - outsized early YouTube views (vidIQ trending or outliers).
+   Plus "can still go up" (fresh within ~24 h and still developing) and room for us (under ~5 strong explainers, or a clear angle of our own).
+3. **Pulse sweeps:** 3 a day (13:02, 17:02, 22:02 UTC) always check every source. Quiet runs in between make 2 dated searches. The radar's vidIQ allowance is 20 credits a day.
+4. **Format:** the Intuit template (0d). For non-outage stories the acts adapt: what happened → who it affects and the numbers → the company's explanation → backstory → what critics and fans say (labelled as views) → what's next for you. Uncapped (0f), and each one pushes the next regular video (0f).
