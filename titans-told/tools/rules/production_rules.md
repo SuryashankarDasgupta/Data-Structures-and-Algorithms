@@ -237,6 +237,8 @@ Evidence (25 Nov 2026): Intuit (breaking, 12:11) holds 55% viewed: 76% still wat
 8. **Short ending (owner decision 1 Dec 2026, "do as per your recommendation"):** the outro ends within ~15 s of the line that answers the opening question: the answer, ONE takeaway line, then "The next story is linked below." No comments ask, recap or long sign-off after the answer (the comments question goes in the first comment, 9s). Production's pre-voice check (9t.6) trims any longer outro.
 9. **Every re-hook changes picture and question together (owner decision 1 Dec 2026):** every 60–90 s the script has a re-hook (a new open question or turn), and metadata.md lists those lines under `Rehooks:` (the first words of each line, quoted exactly; never put a marker inside script.md, which the voice tools would read). Production puts a visual change at every listed re-hook line: a Veo clip, a 9r source shot, or a counter/kinetic number, with an SFX hit. Never a plain still continuing from the previous shot. If metadata.md has no `Rehooks:` list, production finds the re-hook lines itself (questions, "but", "here's the twist") and applies the same.
 
+10. **Channel anchor (owner, 3 Dec 2026):** every script, title and thumbnail also follows section 9y (the Titans Told promise, "the thing behind the thing", and the 100-channels test). Content writes the 9y lines into metadata.md.
+
 ## 9u. US icons, real-logo thumbnails, bracket titles, Education/en-US (owner decision 25 Nov 2026: "Apply all four, use logos like FounderRoots. Also compare with CEOZoned on what's really working. keep those topic popular to USA as main audience is USA")
 Evidence (YouTube Data API, 25 Nov 2026):
 - CEOzoned (created 30 Sep, US, 35.6K subs) uses the same thumbnail layout on every video. Its views split by topic: American icons win (Coca-Cola 1.59M, NVIDIA 1.43M, Warren Buffett 453K, ChatGPT 373K, Elon Musk 287K, SpaceX 265K, Facebook 177K, Apple 49K, KFC 53K), while non-US or niche topics stall (Ferrari 14K, Nokia 12K, Adidas 9K, TSMC 30K, UFC 15K, Tesla Roadster 11K, "The Crash of NVIDIA" 8K).
@@ -334,3 +336,23 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
    Plus "can still go up" (fresh within ~24 h and still developing) and room for us (under ~5 strong explainers, or a clear angle of our own).
 3. **Pulse sweeps:** 3 a day (13:02, 17:02, 22:02 UTC) always check every source. Quiet runs in between make 2 dated searches. The radar's vidIQ allowance is 20 credits a day.
 4. **Format:** the Intuit template (0d). For non-outage stories the acts adapt: what happened → who it affects and the numbers → the company's explanation → backstory → what critics and fans say (labelled as views) → what's next for you. Uncapped (0f), and each one pushes the next regular video (0f).
+
+## 9y. Channel anchor and distinct spin, for every video (owner decision 3 Dec 2026: "Note this point for all videos", sharing a "YouTube Variety Content Playbook" from Kyle Monahan and Rene Ritchie at YouTube)
+1. **Anchor (one audience lens + one show framework).**
+   - **Audience:** curious American viewers who want to know how the companies and tech they use every day really work.
+   - **Framework:** every video, evergreen or breaking, is built around ONE decisive turn, the single decision, gamble or mistake that made or nearly broke the company. It's named in the hook, revealed late and answered at the end.
+   - The narrator's warm, wry host voice (Hale, 9o) and the host lines (content rule (a)–(f)) are the constant personality.
+2. **"The thing behind the thing" is our promise:** the hidden lever behind the headline (the lease clause behind Walmart, the landlord model behind McDonald's, the charity behind Rolex). Each video leaves the viewer with one surprising, true insight they can repeat to a friend. The channel promise, used in the channel description, the playlist descriptions and the end line of every video: **"Titans Told: the real reason behind the biggest names in business and tech."**
+3. **Clear expectations.** The channel's two formats are evergreen "ENTIRE History" stories of American icons (9u) and fast "Why…" explainers on trending tech (0d/0g). Both carry the same anchor (point 1).
+   - Never upload anything outside these two formats without the owner's OK.
+   - Breaking videos are not "off-brand": YouTube has no channel-wide penalty for a different topic and finds an audience for each video. Expect their numbers to swing more.
+4. **Copy forward, not copy-paste (the 100-channels test).** Before a draft is approved, metadata.md must carry a line `Why only Titans Told:` naming what this video has that the top 5 existing videos on the topic don't. That means the decisive-turn thesis plus at least one of:
+   - a fact or source the competitors skip (9r source shots);
+   - a fresher present-day thread;
+   - a sharper "what it means for you" payoff.
+   If the honest answer is "nothing", pick another angle or another topic. Never reuse a competitor's structure, title wording or thumbnail.
+5. **Test one variable at a time.** Keep one test log in the weekly report: variable · videos · start/end date · result. Rules for tests:
+   - Only one channel-level test runs at a time. The current one is upload time, 13:00 vs 19:00 UTC, 7–20 Dec (9x.3).
+   - Per-video thumbnail Test & Compare (9x.1) may run alongside, because YouTube isolates it.
+   - Queue length (9v.2: 9–10 min) and title-format tests until the running test ends, and give each test at least 2 weeks or 6 videos before judging.
+   - Rule changes the owner orders directly apply at once, but are noted in the log so their effect isn't mixed up with a running test.
