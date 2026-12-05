@@ -209,7 +209,15 @@ Evidence (weekly report, 24 Nov 2026): "Intuit Stock Crash: Why It Sold $12B Mai
 ## 9s. First comment, automated (owner decision 25 Nov 2026: "Take necessary permission for comment and automate it")
 1. Comments and caption uploads need youtube.force-ssl. The device-flow upload client can't get that scope, so `tt_youtube.py comment` and the caption upload use the reporting web client (TT_YT_RPT_*) as soon as its token carries youtube.force-ssl. Check with `python3 tt_youtube.py scopes`; it never prints a token.
 2. Every production run (and the radar after a BREAKING upload) posts the planned first comment on each Titans Told long video that is public and has no channel comment yet (`tt_youtube.py comment <id> "<text>"`; it skips videos that already have one, so it is safe to repeat). This includes the backlog listed in the "Comments need YouTube permission" emails. Pinning is not in the API: list the posted comment links in the run's email so the owner can pin them (comment menu → Pin).
-3. Exit 3 (SCOPE_MISSING) means the owner hasn't re-authorised yet. Send at most one reminder a week, not one per run.
+3. **Reply to viewers (owner decision 5 Dec 2026: "yes, carry on").** In the same sweep, run `tt_youtube.py comments-new 14`: it lists unreplied viewer comments on the last public long videos. Reply to up to 10 a run with `tt_youtube.py reply <commentId> "<text>"` (it never replies twice to the same comment):
+   - **Voice:** 1–2 short sentences, warm and specific to what the viewer wrote; the channel's host voice; no emojis spam, no links, no hashtags, no sales or "subscribe" pitch.
+   - **Replies to the comment invitation (9t.11):** thank them and say the story is on the shortlist for the deeper video. Say this only for comments that name a specific, on-brand story.
+   - **Questions:** answer only from this video's verified facts.md (and the cited sources); otherwise "good question, I'll look into it".
+   - **Corrections or "you're wrong":** thank them, say it will be checked against sources, never concede or argue in the reply; put it in the Video record and the weekly report for fact-checking.
+   - **Never reply to:** spam, links, abuse, politics or personal attacks, other channels or projects, requests for personal data, or anything that needs a human judgement.
+   - **Never:** claim human experiences ("I rode…", "when I visited…"), invent facts, promise a date or a topic, or reveal tools, credentials or other projects.
+   - **Log:** add `date | video | commentId | replied/skipped (why)` lines to the Video record's "Viewer comments" section. In the weekly report, summarise count, notable comments, corrections and invitation replies.
+4. Exit 3 (SCOPE_MISSING) means the owner hasn't re-authorised yet. Send at most one reminder a week, not one per run.
 
 ## 0e. Blocked emails never stop the pipeline (owner decision 25 Nov 2026: "In stead of I send you screenshot everytime, make a consistent rule to fix.")
 On 24 Nov a privacy guard refused the McDonald's "Video draft ready" email (it held a private person's name and details next to the owner's address), so the video sat unapproved. From now on, for every routine (content, production, radar, weekly):

@@ -5,6 +5,8 @@ Never prints secrets. Never uses BMP's YT_* variables.
   tt_youtube.py check                         -> which env vars exist + channel the token belongs to
   tt_youtube.py device-start                  -> starts OAuth device flow, prints user code + URL, saves device state
   tt_youtube.py captions <video id> captions.srt  -> upload/replace the English caption track (rule 9w.3)
+  tt_youtube.py comments-new [days]           -> unreplied viewer comments on recent public videos (JSON lines)
+  tt_youtube.py reply <commentId> "<text>"     -> post one reply as the channel (rule 9s.4)
   tt_youtube.py scopes                        -> which scopes each token has + the comment token's channel (no secrets)
   tt_youtube.py device-poll                   -> polls; on success writes refresh token to ./tt_refresh_token.txt (chmod 600)
                                                  (owner then stores it as TT_YT_REFRESH_TOKEN; file is deleted after)
@@ -347,6 +349,56 @@ def settings_all():
             print("set  " if c2 == 200 else f"FAIL {c2}", v["id"], sn["title"][:60], "" if c2 == 200 else str(r)[:160])
 
 
+def comments_new(days=14, limit=40):
+    """List viewer comments (top-level, not ours, no reply from us yet) on our recent public long videos, newest first
+    (owner decision 5 Dec 2026, rule 9s.4). Prints one JSON line per comment: id, video, title, author, likes, text."""
+    import datetime
+    tok = ssl_token()
+    c, ch, _ = api("GET", "https://youtube.googleapis.com/youtube/v3/channels?part=id,contentDetails&mine=true", tok)
+    me = ch["items"][0]["id"]; up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    c, d, _ = api("GET", f"https://youtube.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId={up}", tok)
+    ids = [i["contentDetails"]["videoId"] for i in d.get("items", [])]
+    c, d, _ = api("GET", "https://youtube.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id=" + ",".join(ids), tok)
+    cutoff = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).isoformat()
+    out = []
+    for v in d.get("items", []):
+        if v["status"]["privacyStatus"] != "public":
+            continue
+        c, th, _ = api("GET", f"https://youtube.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId={v['id']}&maxResults=50&order=time", tok)
+        if c != 200 or not isinstance(th, dict):
+            continue
+        for it in th.get("items", []):
+            top = it["snippet"]["topLevelComment"]; sn = top["snippet"]
+            if sn.get("authorChannelId", {}).get("value") == me or sn.get("publishedAt", "") < cutoff:
+                continue
+            replied = False
+            if it["snippet"].get("totalReplyCount", 0) > 0:
+                c2, rp, _ = api("GET", f"https://youtube.googleapis.com/youtube/v3/comments?part=snippet&parentId={top['id']}&maxResults=50", tok)
+                replied = any(r["snippet"].get("authorChannelId", {}).get("value") == me for r in (rp.get("items", []) if isinstance(rp, dict) else []))
+            if not replied:
+                out.append({"id": top["id"], "video": v["id"], "title": v["snippet"]["title"], "author": sn.get("authorDisplayName"),
+                            "likes": sn.get("likeCount", 0), "published": sn.get("publishedAt"), "text": sn.get("textOriginal", "")[:600]})
+    out.sort(key=lambda x: x["published"], reverse=True)
+    for o in out[:limit]:
+        print(json.dumps(o, ensure_ascii=False))
+    print(f"# {len(out)} unreplied viewer comments in the last {days} days", file=sys.stderr)
+
+
+def reply(parent_id, text):
+    """Post a reply from the channel to one top-level comment (rule 9s.4). Never replies twice to the same comment."""
+    tok = ssl_token()
+    c, ch, _ = api("GET", "https://youtube.googleapis.com/youtube/v3/channels?part=id&mine=true", tok)
+    me = ch["items"][0]["id"]
+    c, rp, _ = api("GET", f"https://youtube.googleapis.com/youtube/v3/comments?part=snippet&parentId={parent_id}&maxResults=50", tok)
+    if any(r["snippet"].get("authorChannelId", {}).get("value") == me for r in (rp.get("items", []) if isinstance(rp, dict) else [])):
+        print("already replied:", parent_id); return
+    c, r, _ = api("POST", "https://youtube.googleapis.com/youtube/v3/comments?part=snippet", tok,
+                  {"snippet": {"parentId": parent_id, "textOriginal": text[:1000]}})
+    if c == 403 and "insufficient" in str(r).lower():
+        print("SCOPE_MISSING: the token needs youtube.force-ssl"); sys.exit(3)
+    print("replied:" if c == 200 else f"reply failed {c}", (r.get("id") if isinstance(r, dict) else str(r)[:200]))
+
+
 def reschedule(vid, when):
     """Move a NOT-yet-public scheduled upload to a new publishAt (ISO UTC, e.g. 2026-11-17T13:00:00Z).
     Refuses public videos and times in the past. Keeps every other status field."""
@@ -437,4 +489,6 @@ if __name__ == "__main__":
     if cmd == "analytics": analytics(sys.argv[2])
     if cmd == "scopes": scopes()
     if cmd == "settings-all": settings_all()
+    if cmd == "comments-new": comments_new(int(sys.argv[2]) if len(sys.argv) > 2 else 14)
+    if cmd == "reply": reply(sys.argv[2], sys.argv[3])
     if cmd == "captions": put_captions(sys.argv[2], sys.argv[3])
