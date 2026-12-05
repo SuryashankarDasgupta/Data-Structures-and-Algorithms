@@ -238,6 +238,12 @@ Evidence (25 Nov 2026): Intuit (breaking, 12:11) holds 55% viewed: 76% still wat
 9. **Every re-hook changes picture and question together (owner decision 1 Dec 2026):** every 60–90 s the script has a re-hook (a new open question or turn), and metadata.md lists those lines under `Rehooks:` (the first words of each line, quoted exactly; never put a marker inside script.md, which the voice tools would read). Production puts a visual change at every listed re-hook line: a Veo clip, a 9r source shot, or a counter/kinetic number, with an SFX hit. Never a plain still continuing from the previous shot. If metadata.md has no `Rehooks:` list, production finds the re-hook lines itself (questions, "but", "here's the twist") and applies the same.
 
 10. **Channel anchor (owner, 3 Dec 2026):** every script, title and thumbnail also follows section 9y (the Titans Told promise, "the thing behind the thing", and the 100-channels test). Content writes the 9y lines into metadata.md.
+11. **One mid-video comment invitation (owner decision 5 Dec 2026: "if you know more about xyz, comment below and I will come with a more detailed video on that").**
+   - **Every script (evergreen and breaking) has ONE spoken invitation**, 1–2 sentences, 25 words at most, placed 50–65% of the way through, right after a payoff or at a chapter boundary. Never in the first 90 s, never in the last 20 s, and never within 20 s of the subscribe line.
+   - **Shape:** it names ONE specific part of this video's story and asks viewers who know more about it to comment. Example: "If you know more about that lease clause, tell me in the comments, and I'll pick the best story for a deeper video." For a breaking video: "If you've seen this first-hand, or know more about <specific part>, tell me in the comments."
+   - **Say it in the host voice** (one delivery tag such as `[warm]`), and don't repeat it in the ending (9t.8) or the first comment (9s).
+   - **Record it** in metadata.md as `Comment invite: "<line>" at ~mm:ss`. The content routine writes it into the script. Production's pre-voice check (9t.6) verifies it, and if it's missing writes one (with a specific noun from the script) at the best spot and logs "9t fix: comment invite".
+   - **Follow-through (the promise must be kept):** the weekly report's comments step lists viewer replies to the invitation (video, comment, likes) and picks the best (specific, on-brand, US-relevant). That pick goes into "next topics" as `VIEWER-REQUESTED`, and the content routine drafts it within 14 days if it passes the 9u.1 US-popularity and 9k proof tests. If it fails them, the report says why and the next-best pick is used. Never promise a deeper video in a script and then ignore the replies.
 
 ## 9u. US icons, real-logo thumbnails, bracket titles, Education/en-US (owner decision 25 Nov 2026: "Apply all four, use logos like FounderRoots. Also compare with CEOZoned on what's really working. keep those topic popular to USA as main audience is USA")
 Evidence (YouTube Data API, 25 Nov 2026):
@@ -356,3 +362,9 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
    - Per-video thumbnail Test & Compare (9x.1) may run alongside, because YouTube isolates it.
    - Queue length (9v.2: 9–10 min) and title-format tests until the running test ends, and give each test at least 2 weeks or 6 videos before judging.
    - Rule changes the owner orders directly apply at once, but are noted in the log so their effect isn't mixed up with a running test.
+
+## 9z. Subscribe-button watermark (owner decision 5 Dec 2026)
+- A round channel-avatar watermark (150×150 PNG) is set on every video, entire video, bottom-right, through `watermarks.set` (set 5 Dec 2026; YouTube returned 204).
+- It shows YouTube's subscribe button when a viewer hovers, on every current and future video. No per-video work is needed.
+- Don't place burned-in text or logos in the bottom-right corner of the frame.
+- To change or remove it, use `watermarks.set` / `watermarks.unset` with the youtube.force-ssl token.
