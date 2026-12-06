@@ -376,3 +376,25 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
 - It shows YouTube's subscribe button when a viewer hovers, on every current and future video. No per-video work is needed.
 - Don't place burned-in text or logos in the bottom-right corner of the frame.
 - To change or remove it, use `watermarks.set` / `watermarks.unset` with the youtube.force-ssl token.
+
+## 9aa. Canva-and-stills mode while Google billing is off (owner decision 6 Dec 2026: "Carry on with option 1 now")
+Google Cloud billing for the Vertex project was disabled on 5 Dec 2026 (the free credits were used up and a payment was declined), so Vertex and Veo return HTTP 403 BILLING_DISABLED. Until the owner says billing is back, every video is made at zero Google cost:
+1. **No Vertex or Veo.**
+   - `tt_gemini.py` and `tt_veo.py` carry master switches set to off: they stop at once (`tt_gemini.py` exits 10, `tt_veo.py` exits 8) without calling Google.
+   - Don't retry, don't edit the switches, don't run test calls, and send no "Vertex unavailable" emails. Only the master session flips the switches, on the owner's instruction.
+   - Don't use vidIQ `generate_video` hero clips either (credits).
+2. **Images, all from Canva (sections 4 and 9p):**
+   - Every illustration, including shots with named people, uses the Characters block as the description. Accept less likeness consistency.
+   - The thumbnail base scene comes from Canva (section 4, step 4). `tt_thumbE.py` still adds the name, the years and the real-logo badge.
+   - Never wait more than 20 minutes for Canva. If it's throttled, fill the gaps with library images (section 4a), but never miss a slot.
+3. **Skip acting frames (9m) and Veo key moments (9n).** Make up the motion with what's free:
+   - living images (parallax, drift, particles) and punch-ins;
+   - kinetic numbers, counters, split screens and headline cards;
+   - 9r genuine source shots, including scroll recordings;
+   - library clips.
+4. **Rules that still bind:**
+   - **9t.5:** a visible change between 0:25 and 0:40 and at every re-hook, using a source shot, counter, kinetic number or split screen.
+   - **9t.9:** a picture change on every re-hook.
+   - **9w.1:** the first frame is the thumbnail's base scene.
+5. **Say it in the records:** the Scheduled email and the Video record carry "Canva mode (Vertex off)" and the count of Canva and library images.
+6. **Coming back:** when the owner chooses another account's credit or pays the Google balance, the master session sets `VERTEX_ENABLED` and `VEO_ENABLED` to True. The planned economy mode for that day: Vertex only for thumbnails and shots with named people (about 40–50 images) and 3–5 hook clips, everything else Canva.

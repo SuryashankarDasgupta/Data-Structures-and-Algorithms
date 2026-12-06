@@ -76,7 +76,16 @@ def animate(img_path, prompt, out):
     raise RuntimeError("timed out waiting for the clip")
 
 
+# MASTER SWITCH (owner decision 6 Dec 2026, rules 9aa): Veo runs on the same Google billing that was disabled on 5 Dec 2026.
+# While False, no request is made; every shot keeps its still with a camera move. Flip to True when the owner says billing is
+# back; `--force-vertex` bypasses it for a test.
+VEO_ENABLED = False
+
+
 def main():
+    if not VEO_ENABLED and "--force-vertex" not in sys.argv:
+        print("veo: switched off by the owner (rules 9aa): 0 new clips; every shot keeps its still with its camera move")
+        sys.exit(8)
     if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
         print(__doc__); return
     imgdir, outdir = arg("--img", "img"), arg("--out", "anim")

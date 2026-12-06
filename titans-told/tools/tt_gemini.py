@@ -178,9 +178,16 @@ def batch_fetch():
 
 
 VERTEX_FAILED = []
+# MASTER SWITCH (owner decision 6 Dec 2026, "Carry on with option 1 now"): Google billing was disabled on 5 Dec 2026 (free
+# credits used up, card declined), so every Vertex call returns HTTP 403 BILLING_DISABLED. While False, no Vertex request is
+# made at all: the tool exits 10 (VERTEX_UNAVAILABLE) at once and production draws with Canva (rules 9aa). Flip to True
+# (commit and push) when the owner says billing is back; `--force-vertex` bypasses the switch for a one-image test.
+VERTEX_ENABLED = False
 
 
 def call_vertex(prompt, image=None):
+    if not VERTEX_ENABLED and "--force-vertex" not in sys.argv:
+        raise RuntimeError("vertex: HTTP 403 Vertex is switched off by the owner (rules 9aa); use Canva")
     body = req_body(prompt); body["contents"][0]["role"] = "user"
     if image is not None:   # image editing: the source picture goes first, then the instruction
         body["contents"][0]["parts"].insert(0, {"inlineData": {"mimeType": "image/png", "data": base64.b64encode(image).decode()}})
