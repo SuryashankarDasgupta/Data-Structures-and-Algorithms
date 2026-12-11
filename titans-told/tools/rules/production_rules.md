@@ -341,14 +341,14 @@ Evidence (Reporting API, 1 Dec 2026): many long videos already reach 4–8% CTR 
 
 ## 0g. Trending = the US tech pulse, not only outages and stock moves (owner decision 3 Dec 2026: "it's not only about outage or a stock market going up or going down. It can be any high trending news across a tech, especially targeting to the USA audience... Find the pulse, and if you think that is a trending and it can go up, get a video on that.")
 1. **Qualifying stories:** any tech story trending with US audiences and still rising. This includes product launches and flops, AI model releases and controversies, big-tech lawsuits, bans and regulation, viral app or gadget stories, leaks, breaches, CEO drama, and gaming or platform news, besides outages and stock moves.
-2. **Signals (the radar needs 2+):**
+2. **Signals (the radar needs 1 strong signal plus "can still go up"; loosened 11 Dec 2026, see 9ae.3. A strong signal = led by 2+ major US outlets in 12 h, or a top Reddit tech post with thousands of upvotes in 24 h, or a rising US Google Trends term, or outsized early YouTube views; two weaker signals also count):**
    - a rising US Google Trends tech term;
    - a top Reddit tech post with thousands of upvotes in 24 h;
    - led by 3+ major US outlets in 12 h;
    - reported trending on X;
    - outsized early YouTube views (vidIQ trending or outliers).
    Plus "can still go up" (fresh within ~24 h and still developing) and room for us (under ~5 strong explainers, or a clear angle of our own).
-3. **Pulse sweeps:** 3 a day (13:02, 17:02, 22:02 UTC) always check every source. Quiet runs in between make 2 dated searches. The radar's vidIQ allowance is 20 credits a day.
+3. **Pulse sweeps:** 4 a day (07:02, 13:02, 17:02, 22:02 UTC; the 07:02 sweep added 11 Dec 2026) always check every source. Quiet runs in between make 2 dated searches. The radar's vidIQ allowance is 20 credits a day.
 4. **Format:** the Intuit template (0d). For non-outage stories the acts adapt: what happened → who it affects and the numbers → the company's explanation → backstory → what critics and fans say (labelled as views) → what's next for you. Uncapped (0f), and each one pushes the next regular video (0f).
 
 ## 9y. Channel anchor and distinct spin, for every video (owner decision 3 Dec 2026: "Note this point for all videos", sharing a "YouTube Variety Content Playbook" from Kyle Monahan and Rene Ritchie at YouTube)
@@ -440,3 +440,12 @@ Source: a 4 Dec 2026 faceless-channel study (Tim Danilov Biz, repetition signals
 7. **Budget.** Each video's benchmark may use at most 25 vidIQ credits (one search, up to 3 transcripts). Never go under the 1,500-credit floor; log every paid call in the Drive credit log. If credits run short, use WebSearch plus the free `tt_sources.py` capture of the top results instead, and say so in metadata.md.
 8. **Weekly report:** add a "Variety check" line: the last 6 videos' title patterns, thumbnail layouts and hook types, with any repeat flagged, and the hook-benchmark verdict for each.
 9. **Channel-level review readiness (owner, 9 Dec 2026).** YouTube reviews the whole channel: main topic, most-viewed and newest videos, titles, thumbnails and the about page. The weekly report checks that the channel description and about page state the channel promise (rule 9y) and a clear identity (US business and tech, mechanisms and rivalries, verified sources), that the channel's top 5 and newest 5 videos differ in story shape, and that the channel trailer or featured section is current. It reports gaps; it does not change channel settings itself.
+
+## 9ae. RESULTS SCORECARD AND GATES (owner decision, 11 Dec 2026: "I want you to be result oriented... most number of people, a very high CTR with more than 70% till the first 30 seconds, more subscribers, and an exponential curve from here")
+This adds measurement and gates; it changes no format (9ac and 9ad stay frozen until the 4 Jan 2027 review). Targets are targets, not guarantees. Never buy views, subscribers, likes or comments, use bots, sub-for-sub swaps, misleading thumbnails or titles, or reuse someone else's content: they put the channel at risk and are not allowed whatever the goal.
+1. **Per-video targets (read at day 7 from `tt_youtube.py analytics` and `tt_reach.py pull`; 0:30 retention from Studio's "How viewers watch" until the API shows it):** CTR 5% or more on 1,000+ impressions; at least 70% of viewers still watching at 0:30; AVD 55% or more (rule from 25 Nov); impressions 1,000+ in 7 days.
+2. **Channel milestones:** by 4 Jan 2027 the median 7-day impressions of the last 6 videos reaches 1,000 and at least one video passes 5,000 views; by 31 Jan, 100 subscribers; by 28 Feb, 500; then 1,000 for monetization. A miss is reported, with one change proposed (never several at once).
+3. **Radar and speed lane (supersedes the "needs 2+" bar in 0g):** one strong signal is enough; the speed lane (9ac.3) ships a trending video within 24 hours with a thumbnail A/B/C ready.
+4. **Hook gate before voicing:** the 9ad.3 hook benchmark must be in metadata.md, and the first 30 seconds must contain the promise, one surprising verified fact, and the first re-hook by 0:25. A script that cannot show it goes back for a rewrite, not on to voicing.
+5. **Day-3 and day-7 reviews:** every published video gets a day-3 check (impressions, CTR) and a day-7 check. A video with CTR under 2% on 300+ impressions at day 3 gets its thumbnail or title replaced once (rule 9x), logged in its record.
+6. **Weekly report:** a one-screen scorecard: this week's videos against 9ae.1 and the milestones in 9ae.2, the breakout signs table (9ac.8), the variety line (9ad.8), and one recommended change. It also lists paid or owner-only options (Studio Test & Compare, ads, Google billing) for the owner to decide; the routines never spend money.
