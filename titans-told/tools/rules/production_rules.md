@@ -484,3 +484,9 @@ Evidence: "Xbox Live Down Again: Why a Login Can Lock Games You Own" (nXs2QUlvKU
 4. **Cheap detection.** The radars check every 30 minutes in US hours (the :02 and :32 schedules). A candidate seen in a quiet run goes straight to the lock step (4.0 in the radar prompt); it does not wait for the next full sweep.
 5. **Weekly report.** List every breaking video of the week with: first official report time, our live time, minutes between, views at day 3 and day 7, and CTR. Flag any over 2.5 hours and say what slowed it.
 6. **Limits.** Real news only, never invented or exaggerated to chase clicks; no content from a source we did not open; nothing that implies a real person's blame beyond the cited facts. Usage limits can stop a run; the next radar picks the story up if it is less than 8 hours old (outages) or 24 hours (other stories).
+
+## 9aj. ALWAYS WATCH r/technews (owner, 23 Dec 2026: "Always look at this subreddit r/technews for breaking tech news")
+1. Both radars check r/technews first in every run and on every sweep (WebSearch with `site:reddit.com/r/technews`; Reddit blocks direct reading, so it is a heat signal only), then confirm the underlying story on the outlet or company page it links to.
+2. A top r/technews post with thousands of upvotes in the last 24 hours is a strong trending signal (9ae.3).
+3. A story the owner names (a link or title) is allowed up to 7 days old if it is still being reported or is a top post in the last 24 hours, and is produced on the flash lane (9ai) if it passes the rest of the bar. If it fails, the radar sends the owner a one-line email saying why.
+4. Weekly report: list the r/technews stories seen that week, which ones we covered, and the minutes from the post to our upload.
