@@ -490,3 +490,11 @@ Evidence: "Xbox Live Down Again: Why a Login Can Lock Games You Own" (nXs2QUlvKU
 2. A top r/technews post with thousands of upvotes in the last 24 hours is a strong trending signal (9ae.3).
 3. A story the owner names (a link or title) is allowed up to 7 days old if it is still being reported or is a top post in the last 24 hours, and is produced on the flash lane (9ai) if it passes the rest of the bar. If it fails, the radar sends the owner a one-line email saying why.
 4. Weekly report: list the r/technews stories seen that week, which ones we covered, and the minutes from the post to our upload.
+
+## 9ak. HOLIDAY SURGE (owner, 24 Dec 2026: "In December I got 2x usage from Claude and also a free reset. So use it maximum - produce and schedule as many videos as possible in this time")
+Runs from 24 Dec 2026 until the owner ends it or the usage limit is hit. It overrides the 3-regular-videos-a-week cadence of 9af and 9ag; it does not override 9ae (no misleading packaging, fact rules, no Shorts) or the vidIQ floor.
+1. Content routine: stock the pipeline at least 10 scripts ahead, 3-4 new scripts per run, at least two thirds current stories (last 14 days) or live search topics (9ag). No topic or angle already published or in the pipeline (9ah supply check).
+2. Production routine: every run takes the next ready script and finishes it. If none is ready, it writes one itself in the same run (content prompt format, news-first) rather than ending empty.
+3. Scheduling: one video per free publish slot, up to 3 a day at 13:00, 19:00 and 01:00 UTC (US morning, evening, night), filling the earliest free slots first; breaking videos still go first (0f, 9ai).
+4. Stop and tell the owner if a run fails for the usage limit; re-fire failed runs when the limit resets. Never double-run a PENDING production run.
+5. Report in the weekly email: videos scheduled, videos published, and views per video, so the owner can see whether volume helps.
