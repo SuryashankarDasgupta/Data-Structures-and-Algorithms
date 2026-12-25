@@ -507,3 +507,6 @@ Changes, effective now, inside 9ae (no false claims, no misleading packaging):
 3. Prefer stories where a household US brand is in the headline this week (Apple, Walmart, Nvidia, Tesla, Amazon, Netflix, Meta, Microsoft, Xbox, Coinbase).
 4. Keep videos 9 to 14 minutes unless the story needs more.
 5. Weekly report compares each video's impressions, CTR and views against these rules, and drops angles that do not work after three tries.
+
+## 9am. NO-CANVA IMAGE LANE (owner, 25 Dec 2026: "Canva is full"; surge goal 9ak)
+When Canva refuses or rate-limits image generation, the production run does not wait. It renders the remaining scenes locally with the pre-installed Chromium and Playwright (require('playwright'), headless, no-sandbox, 1920x1080, deviceScaleFactor 1) from HTML templates: big-number cards, bar and line charts from verified figures, timelines, quote cards with the source named, simple diagrams (company A to company B, money flow), map-free location cards, and headline cards in the channel's colours. No logos, no real people's likeness, no copied screenshots. Each card must carry a fact from facts.md. Mix with any Canva art already made; target at least one new visual every 8 to 10 seconds. Costs no credits. Log the lane used in the video record.
