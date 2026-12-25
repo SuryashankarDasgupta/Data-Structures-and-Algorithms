@@ -498,3 +498,12 @@ Runs from 24 Dec 2026 until the owner ends it or the usage limit is hit. It over
 3. Scheduling: one video per free publish slot, up to 3 a day at 13:00, 19:00 and 01:00 UTC (US morning, evening, night), filling the earliest free slots first; breaking videos still go first (0f, 9ai).
 4. Stop and tell the owner if a run fails for the usage limit; re-fire failed runs when the limit resets. Never double-run a PENDING production run.
 5. Report in the weekly email: videos scheduled, videos published, and views per video, so the owner can see whether volume helps.
+
+## 9al. WHAT SMALL WINNERS DO, AND WHAT WE CHANGE (owner, 25 Dec 2026: "why aren't you checking existing videos? what is working, what not, what are successful small channels doing")
+Evidence (vidIQ outliers, 25 Dec, channels under 20K subscribers, last 3 months, tech and tech-news explainers): the winners (50K to 1M views from channels of 1K to 13K subscribers) all lead with a conflict, a threat to the viewer, or a money stake, in plain words: "Walmart Was Just BUSTED Doing This With Their TVs", "Millions Across America Face TOTAL RUIN on the iPhone DUO", "Americans Have STOPPED Upgrading Everything... And Walmart, Costco Are TERRIFIED", "China's $164 GPU Is NVIDIA's Worst Nightmare", "Nvidia Just Declared War on Anthropic. Here's Why", "Apple Can Lock You Out Of Your iPhone... And Nobody's Talking About It". Most are 9 to 25 minutes. The same niche as ours (faceless company-history channels) is crowded with near-zero-view clones (about 30 similar channels, average 10 to 130 views), so a neutral "How X did Y" or "History of X" title has no pull.
+Changes, effective now, inside 9ae (no false claims, no misleading packaging):
+1. Every title and thumbnail states ONE of: a conflict (X vs Y, X fights Y), a consequence for the viewer (your phone, your money, your data), or a number-led stake, in words the verified facts support. No neutral "How X did Y" or "History of X" titles for regular slots.
+2. Scripts open with the stake in the first sentence (who loses what, in numbers), not with background.
+3. Prefer stories where a household US brand is in the headline this week (Apple, Walmart, Nvidia, Tesla, Amazon, Netflix, Meta, Microsoft, Xbox, Coinbase).
+4. Keep videos 9 to 14 minutes unless the story needs more.
+5. Weekly report compares each video's impressions, CTR and views against these rules, and drops angles that do not work after three tries.
